@@ -1,7 +1,12 @@
 ---
 lab:
-    title: 'Get started with computer vision in Microsoft Foundry'
-    description: 'Use generative AI models to interpret and generate visual data.'
+  title: Get started with computer vision in Microsoft Foundry
+  description: Use generative AI models to interpret and generate visual data.
+  level: 200
+  duration: 30 minutes
+  islab: true
+  primarytopics:
+    - Microsoft Foundry
 ---
 
 # Get started with computer vision in Microsoft Foundry
@@ -15,7 +20,11 @@ This exercise should take approximately **30** minutes to complete.
 Microsoft Foundry uses *projects* to organize models, resources, data, and other assets used to develop an AI solution.
 
 1. In a web browser, open [Microsoft Foundry](https://ai.azure.com){:target="_blank"} at `https://ai.azure.com` and sign in using your Azure credentials. Close any tips or quick start panes that are opened the first time you sign in, and if necessary use the **Foundry** logo at the top left to navigate to the home page.
-1. If it is not already enabled, in the tool bar the top of the page, enable the **New Foundry** option. Then, if prompted, create a new project with a unique name of your choice, using the default options. After creating or selecting a project in the new Foundry portal, it should open in a page similar to the following image:
+1. If it is not already enabled, in the tool bar the top of the page, enable the **New Foundry** option. Then, if prompted, create a new project with a unique name; expanding the  **Advanced options** area to specify the following settings for your project:
+    - **Foundry resource**: *Enter a valid name for your AI Foundry resource.*
+    - **Subscription**: *Your Azure subscription*
+    - **Resource group**: *Create or select a resource group*
+    - **Region**: Select any of the **AI Foundry recommended** regions
 
     ![Screenshot of the AI Foundry project home page.](./media/0-foundry-project.png)
 
@@ -27,6 +36,9 @@ Computer vision models enable AI systems to interpret image-based data, such as 
 1. Extract the downloaded archive in a local folder to see the files it contains. These files are the images you will use AI to analyze.
 1. Return to the browser tab containing your Microsoft Foundry project. Then, in the **Start building** menu, select **Browse models** to view the Microsoft Foundry model catalog.
 1. Search for and deploy the `gpt-4.1-mini` model using the default settings. Deployment may take a minute or so.
+
+    > **Tip**: Model deployments are subject to regional quotas. If you don't have enough quota to deploy the model in your project's region, you can use a different model - such as gpt-4.1, or gpt-4o. Alternatively, you can create a new project in a different region.
+
 1. When the model has been deployed, view the model playground page that is opened, in which you can chat with the model.
 
     ![Screenshot of the model playground.](./media/0-model-playground.png)
@@ -91,6 +103,8 @@ To develop a client app or agent that can use the model to interpret images, you
 
 So far you've explored the ability of a generative AI model to process visual input. Now let's suppose we want some appropriate images on a web site to support the AI chef agent. Let's see how a model can generate visual output.
 
+> **Note**: This task requires a subscription that has access to image-generation models.
+
 1. Use the "back" arrow next to the **gpt-4.1-mini** header (or select the **Models** page in the navigation pane) to view the model deployments in your project.
 1. Select **Deploy a base model** to open the model catalog.
 1. In the **Collections** drop-down list, select **Direct from Azure**, and in the **Inference tasks** drop-down list, select **Text to image**. Then view the available models for image generation.
@@ -149,6 +163,8 @@ If you want to develop a client app or agent that generates images using your mo
 
 In addition to static images, you may want to include video content on the AI Chef agent web site.
 
+> **Note**: This task requires a subscription that has access to video-generation models.
+
 1. Use the "back" arrow next to the image-generation model header (or select the **Models** page in the navigation pane) to view the model deployments in your project.
 1. Select **Deploy a base model** to open the model catalog.
 1. In the **Collections** drop-down list, select **Direct from Azure**, and in the **Inference tasks** drop-down list, select **Video generation**. Then view the available models for video generation.
@@ -157,12 +173,12 @@ In addition to static images, you may want to include video content on the AI Ch
 
     > **Note**: The available models in your subscription may vary. Additionally, the ability to deploy models depends on regional availabilty and quota.
 
-1. Select the **Sora** model and deploy it.
+1. Select any available **Sora** model and deploy it.
 
-    *If you are unable to deploy the model in your subscription, try one of the other video-generation models.*
+    *If no Sora models are available in your subscription, you may need to request access to the latest avaiiable model.*
 
 1. When the model has been deployed, it opens in the video playground.
-1. Enter a prompt describing a desired video; for example `A chef in a busy kitchen.` Then review the generated image.
+1. Enter a prompt describing a desired video; for example `A chef in a busy kitchen.` Then review the generated video.
 
    ![Screenshot of the video playground with a generated video.](./media/0-generated-video.png)
 

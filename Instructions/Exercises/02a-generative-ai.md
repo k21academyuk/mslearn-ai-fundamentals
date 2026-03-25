@@ -1,21 +1,33 @@
 ---
 lab:
-    title: 'Get started with generative AI and agents in Microsoft Foundry'
-    description: 'Use Microsoft Foundry to deploy a generative AI model and create an agent.'
+  title: Get started with generative AI and agents in Microsoft Foundry
+  description: Use Microsoft Foundry to deploy a generative AI model and create an agent.
+  level: 200
+  duration: 35 minutes
+  islab: true
+  primarytopics:
+    - Microsoft Foundry
 ---
 
 # Get started with generative AI and agents in Microsoft Foundry
 
 In this exercise, you'll use Microsoft Foundry to deploy and explore a generative AI model. You'll then use the model in an agent that includes knowledge tools to answer user questions.
 
-This exercise should take approximately **45** minutes to complete.
+This exercise should take approximately **35** minutes to complete.
 
 ## Create a Microsoft Foundry project
 
 Microsoft Foundry uses *projects* to organize models, resources, data, and other assets used to develop an AI solution.
 
 1. In a web browser, open [Microsoft Foundry](https://ai.azure.com){:target="_blank"} at `https://ai.azure.com` and sign in using your Azure credentials. Close any tips or quick start panes that are opened the first time you sign in, and if necessary use the **Foundry** logo at the top left to navigate to the home page.
-1. If it is not already enabled, in the tool bar the top of the page, enable the **New Foundry** option. Then, if prompted, create a new project with a unique name of your choice, using the default options. After creating or selecting a project in the new Foundry portal, it should open in a page similar to the following image:
+
+1. If it is not already enabled, in the tool bar the top of the page, enable the **New Foundry** option. Then, if prompted, create a new project with a unique name; expanding the  **Advanced options** area to specify the following settings for your project:
+    - **Foundry resource**: *Enter a valid name for your AI Foundry resource.*
+    - **Subscription**: *Your Azure subscription*
+    - **Resource group**: *Create or select a resource group*
+    - **Region**: Select any of the **AI Foundry recommended** regions
+
+1. Select **Create**. Wait for your project to be created. It may take a few minutes. After creating or selecting a project in the new Foundry portal, it should open in a page similar to the following image:
 
     ![Screenshot of the AI Foundry project home page.](./media/0-foundry-project.png)
 
@@ -34,6 +46,9 @@ At the heart of every generative AI app or agent, there's a language model - usu
     ![Screenshot of the gpt-4.1-mini model page.](./media/0-gpt-4.1-mini.png)
 
 1. Use the **Deploy** button to deploy the model using the default settings. Deployment may take a minute or so.
+
+    > **Tip**: Model deployments are subject to regional quotas. If you don't have enough quota to deploy the model in your project's region, you can use a different model - such as gpt-4.1-nano, or gpt-4o-mini. Alternatively, you can create a new project in a different region.
+
 1. When the model has been deployed, view the model playground page that is opened, in which you can chat with the model.
 
     ![Screenshot of the model playground.](./media/0-model-playground.png)
@@ -225,7 +240,7 @@ Now that you have an agent, you can power client applications that enable employ
 1. Explore the agent preview by submitting some more prompts. When you're finished, close the browser tab containing the preview app and return to the agent playground.
 1. In the agent playground, note that the **Publish** button can be used to publish your agent as an enterprise application in Azure so it can be consumed within Microsoft 365 and Teams.
 
-    In many cases, publishing an expense claim support agent for use in the enterprise application ecosystem would be an ideal way to implement an agentic solution. However, in other cases you may want to consume the agent from a custom application. 
+    In many cases, publishing an expense claim support agent for use in the enterprise application ecosystem would be an ideal way to implement an agentic solution. However, in other cases you may want to consume the agent from a custom application.
 
 1. Switch from the **Chat** tab to the **Code** tab, and view the sample code for consuming the agent. The code uses the OpenAI Responses API; but has some agent-specific differences from the code you previously examined to chat with the model.
 

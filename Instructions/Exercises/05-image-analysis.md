@@ -1,11 +1,19 @@
 ---
 lab:
-    title: 'Analyze images in Microsoft Foundry'
+  title: Analyze images in Microsoft Foundry (deprecated)
+  description: The next feature you will try is the Extract Tags functionality. Extract tags is based on thousands of recognizable objects, including living beings, scenery, and actions.
+  duration: 20 minutes
+  level: 100
+  islab: false
+  primarytopics:
+    - Microsoft Foundry
 ---
 
-# Analyze images in Microsoft Foundry
+# Analyze images in Microsoft Foundry (deprecated)
 
-**Azure Vision** includes numerous capabilities for understanding image content and context and extracting information from images. In this exercise, you will use Azure Vision in Microsoft Foundry, Microsoft's platform for creating intelligent applications, to analyze images using the built-in try-it-out experiences. 
+> **Note**: This exercise is deprecated, and will be deleted soon. Consider completing the replacement exercise at <https://go.microsoft.com/fwlink/?linkid=2347912>.
+
+**Azure Vision** includes numerous capabilities for understanding image content and context and extracting information from images. In this exercise, you will use Azure Vision in Microsoft Foundry, Microsoft's platform for creating intelligent applications, to analyze images using the built-in try-it-out experiences.
 
 Suppose the fictitious retailer *Northwind Traders* has decided to implement a "smart store", in which AI services monitor the store to identify customers requiring assistance, and direct employees to help them. By using Azure Vision, images taken by cameras throughout the store can be analyzed to provide meaningful descriptions of what they depict.
 
@@ -51,13 +59,11 @@ This exercise takes approximately **20** minutes.
 
 1. When the hub is created, you will be prompted to create a project. Enter a suitable project name and select **Create project**.
 
+1. After the project is created, you will be taken to the project home page. Navigate to the left-side menu (you may need to expand the menu by clicking on its top icon) and select **AI Services**.
+
 ## Generate captions for an image
 
 Let's use the image captioning functionality of Azure Vision to analyze images taken by a camera in the *Northwind Traders* store. Image captions are available through the **Caption** and **Dense Captions** features.
-
-1. In the task pane on the left, select **AI Services**.
-
-    *Now you need to repeat the steps you used previously to get back to the image captioning interface and use your new hub-based project.*
 
 1. On the **AI Services** page, select the **Vision + Document** tile. Then on the **Vision + Document** page, on the **Image** tab, select the **Image captioning** tile.
 
@@ -81,7 +87,7 @@ Let's use the image captioning functionality of Azure Vision to analyze images t
 
     Hover over any of the captions in the **Detected attributes** list and observe that a caption is generated for each object detected in the image.
 
-## Tagging images 
+## Tagging images
 
 The next feature you will try is the *Extract Tags* functionality. Extract tags is based on thousands of recognizable objects, including living beings, scenery, and actions.
 
@@ -109,7 +115,7 @@ In this task, you use the **Object detection** feature of Image Analysis. Object
 
 If you don’t intend to do more exercises, delete any resources that you no longer need. This avoids accruing any unnecessary costs.
 
-1. Open the [Azure portal]( https://portal.azure.com) and select the resource group that contains the resources you created. 
+1. Open the [Azure portal]( https://portal.azure.com) and select the resource group that contains the resources you created.
 1. Select **Delete resource group** and then **enter the resource group name** to confirm. The resource group is then deleted.
 
 ## Learn more
