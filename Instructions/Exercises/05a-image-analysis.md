@@ -26,7 +26,9 @@ Microsoft Foundry uses *projects* to organize models, resources, data, and other
     - **Resource group**: *Create or select a resource group*
     - **Region**: Select any of the **AI Foundry recommended** regions
 
-    ![Screenshot of the AI Foundry project home page.](./media/0-foundry-project.png)
+1. Wait for your project to be created. It may take a few minutes. After creating or selecting a project in the new Foundry portal, it should open in a page similar to the following image:
+
+    ![Screenshot of the AI Foundry project home page.](./media/foundry-portal-home.png)
 
 ## Use a generative AI model to analyze images
 
@@ -34,7 +36,8 @@ Computer vision models enable AI systems to interpret image-based data, such as 
 
 1. In a new browser tab, download **[images.zip](https://microsoftlearning.github.io/mslearn-ai-fundamentals/data/images.zip){:target="_blank"}** `https://microsoftlearning.github.io/mslearn-ai-fundamentals/data/images.zip` to your local computer.
 1. Extract the downloaded archive in a local folder to see the files it contains. These files are the images you will use AI to analyze.
-1. Return to the browser tab containing your Microsoft Foundry project. Then, in the **Start building** menu, select **Browse models** to view the Microsoft Foundry model catalog.
+1. Return to the browser tab containing your Microsoft Foundry project.
+1. Now you're ready to **Start building**. Select **Find models** (or on the **Discover** page, select the **Models** tab) to view the Microsoft Foundry model catalog.
 1. Search for and deploy the `gpt-4.1-mini` model using the default settings. Deployment may take a minute or so.
 
     > **Tip**: Model deployments are subject to regional quotas. If you don't have enough quota to deploy the model in your project's region, you can use a different model - such as gpt-4.1, or gpt-4o. Alternatively, you can create a new project in a different region.
@@ -159,11 +162,11 @@ If you want to develop a client app or agent that generates images using your mo
         f.write(image_bytes)
     ```
 
-## Use a generative AI model to create video
-
-In addition to static images, you may want to include video content on the AI Chef agent web site.
+## Use a generative AI model to create video (*if available*)
 
 > **Note**: This task requires a subscription that has access to video-generation models.
+
+In addition to static images, you may want to include video content on the AI Chef agent web site.
 
 1. Use the "back" arrow next to the image-generation model header (or select the **Models** page in the navigation pane) to view the model deployments in your project.
 1. Select **Deploy a base model** to open the model catalog.
@@ -173,9 +176,9 @@ In addition to static images, you may want to include video content on the AI Ch
 
     > **Note**: The available models in your subscription may vary. Additionally, the ability to deploy models depends on regional availabilty and quota.
 
-1. Select any available **Sora** model and deploy it.
+1. Select the **Sora-2** model and deploy it.
 
-    *If no Sora models are available in your subscription, you may need to request access to the latest avaiiable model.*
+    *If the Sora-2 model is available in your subscription, you may need to request access to the latest available model.*
 
 1. When the model has been deployed, it opens in the video playground.
 1. Enter a prompt describing a desired video; for example `A chef in a busy kitchen.` Then review the generated video.

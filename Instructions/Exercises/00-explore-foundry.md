@@ -15,6 +15,8 @@ In this exercise, you'll create and explore a Microsoft Foundry project.
 
 This exercise should take approximately **30** minutes to complete.
 
+> **Note**: Many components of Microsoft Foundry, including the Microsoft Foundry portal, are subject to continual development. This reflects the fast-moving nature of artificial intelligence technology. Some elements of your user experience may differ from the images and descriptions in this exercise!
+
 ## Create a Microsoft Foundry project
 
 Microsoft Foundry uses *projects* to organize models, resources, data, and other assets used to develop an AI solution. Projects are associated with an Azure *Microsoft Foundry* resource, which provides the cloud services required to support AI app and agent development on Azure.
@@ -27,15 +29,9 @@ Microsoft Foundry uses *projects* to organize models, resources, data, and other
     - **Resource group**: *Create or select a resource group*
     - **Region**: Select any of the **AI Foundry recommended** regions
 
-    > **Tip**: Make a note of the region you selected. You'll need it later!
-
 1. Select **Create**. Wait for your project to be created. It may take a few minutes. After creating or selecting a project in the new Foundry portal, it should open in a page similar to the following image:
 
-    ![Screenshot of the AI Foundry project home page.](./media/0-foundry-project.png)
-
-    The project has an *endpoint* and *key*, which can be used to securely access models, agents, and other assets in the project from client applications.
-
-    > **TIP**: You're going to need the project key and endpoint later!
+    ![Screenshot of the Foundry project home page.](./media/foundry-portal-home.png)
 
 ## View Azure resources for Microsoft Foundry
 
@@ -71,15 +67,14 @@ The Microsoft Foundry portal is where you create and manage agents and AI servic
 
 > **Note**: The Microsoft Foundry portal is subject to continual improvement and expansion. The interface shown in this exercise may not match the interface of your portal exactly.
 
-1. On the **Home** page for your project, note the **Start building** menu.
+1. View the **Home** page for your project.
 
-    ![Screenshot of the Start building menu.](./media/0-start-building.png)
+    ![Screenshot of the project home page.](./media/foundry-portal-home.png)
 
-    You can use this menu to:
+    The project has an *API key*, *Project endpoint*, and *Azure OpenAI endpoint*, which can be used to securely access models, agents, and other assets in the project from client applications.
 
-    - Create *agents* that use a generative AI model, instructions, and tools to intelligently automate tasks and information gathering.
-    - Create *workflows* that combine multiple agents in an orchestrated process.
-    - Browse *models* in the Foundry model catalog.
+    > **TIP**: You're going to need the project key and project endpoint later!
+
 1. View the **Discover** page.
 
     ![Screenshot of the Discover page.](./media/0-discover.png)
@@ -92,8 +87,7 @@ The Microsoft Foundry portal is where you create and manage agents and AI servic
 
     This page is where you develop AI solutions. Here you can:
 
-    - View and manage the *agents* in your project.
-    - View and manage the *workflows* in your project.
+    - View and manage the *agents* and *workflows* in your project.
     - View and manage the *models* in your project.
     - *Fine-tune* base models to respond to queries based on your application's specific needs.
     - Add and configure *tools* that agents can use to perform tasks.
@@ -134,7 +128,7 @@ As you would expect in a platform for developing cutting edge AI solutions, Micr
 
 Your Microsoft Foundry resource provides an endpoint in which you can deploy models and use them from applications and agents.
 
-1. In the **Start building** menu, select **Browse models** to view the Microsoft Foundry model catalog.
+1. On the **Discover** page, select the **Models** tab to view the Microsoft Foundry model catalog.
 
     Microsoft Foundry provides a large collection of models from Microsoft, OpenAI, and other providers, that you can use in your AI apps and agents.
 
@@ -162,16 +156,19 @@ Your Microsoft Foundry resource provides an endpoint in which you can deploy mod
 
 Now that you have a Microsoft Foundry resource in Azure, you can use its models and tools from client applications. In this exercise, we'll use a simple AI chat application that has been provided for you.
 
-1. In the toolbar at the top of the Foundry portal, select your project to return to the home page.
+1. In the menu at the top of the Foundry portal, select **Home** to return to the home page.
 1. Note the following details for your project:
     - **Project endpoint**: The URL where your project resource can be accessed.
-    - **Project API key**: The authentication key used to access your resource.
 
-    You can also select your project name in the toolabr (next to the Microsoft Foundry logo) to remind yourself which region you deployed it in.
+        *Make sure you use the **Project endpoint**, and <u>not</u> the Azure OpenAI endpoint!*
 
-    You'll need these values to configure the Computing History application.
+    - **Project API key**: The authentication key used to access your resource\*.
 
-1. Open a second browser tab, and navigate to the [Ask Anton (Azure)](https://aka.ms/ask-andrew-azure){:target="_blank"} app at `https://aka.ms/ask-andrew-azure`.
+    You'll need these values to configure the chat application.
+
+    > \* If you are using a corporate or school Azure subscription that has a policy preventing key-based authentication, you will not be able to use the chat app in this exercise. An alternative, browser-based version of the app is available at [https://aka.ms/ask-anton](https://aka.ms/ask-anton){:target="_blank"}.
+
+1. Open a second browser tab, and navigate to the [Ask Anton (Azure)](https://aka.ms/azk-anton){:target="_blank"} app at `https://aka.ms/azk-anton`.
 
     The Ask Anton app should look like this:
 
@@ -183,9 +180,21 @@ Now that you have a Microsoft Foundry resource in Azure, you can use its models 
 
 1. Save the configuration.
 
-    > **Note**: The configuration values other than the API key will be stored in your local browser. If you close and re-open the app, you will need to re-enter the APi key.
+    > **Note**: The configuration values other than the API key will be stored in your local browser. If you close and re-open the app, you will need to re-enter the API key.
 
-1. Use the app to chat with Anton and ask questions about AI concepts. The app will use your deployed model in Microsoft Foundry. If you use the speech functionality, the app will use Azure Speech in Foundry tools in your resource to recognize and synthesize speech.
+1. Use the app to chat with Anton and ask questions about AI concepts. The app will use your deployed model in Microsoft Foundry.
+
+    If you use the speech functionality, the app will use Azure Speech in Foundry tools in your resource to recognize and synthesize speech.
+
+    Start with the provided sample prompts, then enter your own questions and requests. The app can provide information on conceptual AI topics as well as Foundry-specific information. For example:
+
+    - `Tell me about Microsoft Foundry.`
+
+    - `Can I implement an AI speech solution using Foundry Tools?`
+
+    - `Find me an overview of AI app development on Azure.`
+
+    > **Note**: Some of these prompts will cause the agent to use an MCP tool that connects to the Microsoft Learn documentation site. If you're not sure what an MCP tool is, ask Anton!
 
 ## Summary
 
