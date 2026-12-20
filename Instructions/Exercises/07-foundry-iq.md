@@ -34,28 +34,24 @@ This exercise should take approximately **20** minutes to complete.
 
 Microsoft Foundry uses *projects* to organize models, resources, data, and other assets used to develop an AI solution.
 
-1. In a web browser, open [Microsoft Foundry](https://ai.azure.com){:target="_blank"} at `https://ai.azure.com` and start building; signing in using your Azure credentials. Close any tips or quick start panes that are opened the first time you sign in, and if necessary use the **Foundry** logo at the top left to navigate to the home page.
-1. If it isn't already enabled, in the tool bar the top of the page, enable the **New Foundry** option.
-1. If you do not have any existing projects, you will be prompted to create one. Create a new project with a unique name; expanding the  **Advanced options** area to specify the following settings for your project (or you can select an existing project if you have one!):
-    - **Foundry resource**: *A valid name for your Foundry resource.*
+1. In a web browser, open [Microsoft Foundry](https://ai.azure.com){:target="_blank"} at `https://ai.azure.com` and sign in using your Azure credentials. Close any tips or quick start panes that are opened the first time you sign in, and if necessary use the **Foundry** logo at the top left to navigate to the home page.
+1. If you do not have any existing projects, you may be prompted to create one. If so, create a new project with a unique name; expanding the  **Advanced options** area to specify the following settings for your project:
+    - **Foundry resource**: *Enter a valid name for your AI Foundry resource.*
     - **Subscription**: *Your Azure subscription*
     - **Resource group**: *Create or select a resource group*
     - **Region**: Select any of the **AI Foundry recommended** regions in [this list](https://learn.microsoft.com/azure/foundry/openai/how-to/responses#supported-regions){:target="_blank"}
 
     > ![Image of Anton.](./media/anton-icon.png)<br/>**Tip**: Depending on your permissions in the Azure subscription, you may need to clear the option to set up recommended resources.
 
-1. Wait for your project to be created. It may take a few minutes. Then close any welcome dialogs that are displayed.
-
-    After creating or selecting a project in the new Foundry portal, it should open in a page similar to the following image:
+1. Wait for your project to be created, and close any welcome dialogs that are displayed. It may take a few minutes. After creating or selecting a project in the new Foundry portal, it should open in a page similar to the following image:
 
     ![Screenshot of the Foundry project home page.](./media/foundry-portal-home.png)
-
 
 ## Create an AI agent
 
 Now you're ready to create an agent that can help employees with expense claims.
 
-1. On the **Home** page, in the **Build an agent** tile, select **Start building** (or on the **Build** page, select the **Agents** tab); and create a new agent named `expenses-agent`.
+1. On the **Home** page, in the **Build an agent** tile, select **Create an agent** (or on the **Build** page, select the **Agents** tab); and create a new agent named `expenses-agent`. If prompted, set the **Interaction mode** to **Text**.
 
      When ready, your agent opens in the agent playground.
 
@@ -76,6 +72,8 @@ Now you're ready to create an agent that can help employees with expense claims.
     ```
 
     The agent should respond with an appropriate answer based on its instructions.
+
+    > **TIP**: If an error occurs due to instant reference quota still being initialized, in the **Model** list, select **Browse more models** and then search for and deploy any available gpt-5 or later model.
 
 1. Now try this:
 
@@ -119,24 +117,23 @@ Foundry IQ is a central connection point for data sources that agents can use as
 
 1. Wait for the Foundry IQ resource to be created and configured for secure access.
 
-    When your Foundry IQ resource is ready, the page will list your knowledge bases (currently there are none).
+    When your Foundry IQ resource is connected, the page will list your knowledge bases (currently there are none).
 
     ![Screenshot of the Foundry IQ knowledge bases page.](./media/foundry_iq_knowledge_bases.png)
+
+    > **Tip**: If the knowldge bases page is not displayed after a few minutes, refresh the page, select your new Foundry IQ resource, and connect to it.
 
 ### Create a knowledge base
 
 1. Select **Create a knowledge base**, and complete the basic configuration of the knowledge base by assigning the following values:
     - **Name**: `expenses-documentation`
     - **Description**: `Expense guidelines for employees`
-    - **Chat completions model**: *Select the existing model deployment*
-    - **Retrieval reasoning effort**: Low
-    - **Output mode**: Answer synthesis
-    - **Answer instructions**: `Answer concisely, based on the available context`
-    - **Retrieval instructions**: `Use the expenses-documentation source for all questions related to expense claim policies and procedures`
 
-    > **Note**: The *output mode* determines how Foundry IQ returns knowledge to the agent. *exractive data* returns verbatim text from the knowledge source while *answer synthesis* uses a generative AI model to compose a suitable response. *Answer instructions* act as a system prompt to specify formatting of the response, and *retrieval instructions* are used by Foundry IQ to guide how knowledge is searched for in the available knowledge bases (in this case, there's only one knowledge base; but there could be more!)
+    Leave the **Improve retrieval** section unconfigured.
 
-1. In the **Add knowledge sources** pane, select **Upload files** and upload the **expenses_policy.docx** file you previously downloaded to your computer; assigning the name `expenses-policy` and using he default embedding model.
+    > **Note**: The *retrieval instructions* are used by Foundry IQ to guide how knowledge is searched for in the available knowledge bases (in this case, there's only one knowledge base; but there could be more!)
+
+1. In the **Add knowledge sources** pane, select **Upload files** and upload the **expenses_policy.docx** file you previously downloaded to your computer; assigning the name `expenses-policy` and using the default embedding model.
 
     ![Screenshot of the Create a knowledge source dialog.](./media/foundry_iq_file.png)
 
@@ -183,6 +180,8 @@ Now you're ready to use the new knowledge store in the expenses agent.
     ![Screenshot of the agent response.](./media/expenses_agent_with_knowledge.png)
 
     The expenses agent is now using Foundry IQ to access the expenses documentation knowledge store when needed to answer a user's question.
+
+    > **Tip**: If an error occurs when calling the Foundry IQ tool, wait a minute or so then restart the chat converstaion and try again.
 
 ## Summary
 

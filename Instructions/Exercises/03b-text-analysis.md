@@ -36,9 +36,8 @@ This exercise takes approximately **20** minutes.
 
 ## Create a project in Microsoft Foundry
 
-1. In a web browser, open [Microsoft Foundry](https://ai.azure.com){:target="_blank"} at `https://ai.azure.com` to start building; signing in using your Azure credentials.
-1. If it isn't already enabled, in the tool bar the top of the page, enable the **New Foundry** option.
-1. If you do not have any existing projects, you will be prompted to create one. Create a new project with a unique name; expanding the  **Advanced options** area to specify the following settings for your project (or you can select an existing project if you have one!):
+1. In a web browser, open [Microsoft Foundry](https://ai.azure.com){:target="_blank"} at `https://ai.azure.com` and sign in using your Azure credentials. Close any tips or quick start panes that are opened the first time you sign in, and if necessary use the **Foundry** logo at the top left to navigate to the home page.
+1. If you do not have any existing projects, you may be prompted to create one. If so, create a new project with a unique name; expanding the  **Advanced options** area to specify the following settings for your project:
     - **Foundry resource**: *Enter a valid name for your AI Foundry resource.*
     - **Subscription**: *Your Azure subscription*
     - **Resource group**: *Create or select a resource group*
@@ -46,7 +45,7 @@ This exercise takes approximately **20** minutes.
 
     > ![Image of Anton.](./media/anton-icon.png)<br/>**Tip**: Depending on your permissions in the Azure subscription, you may need to clear the option to set up recommended resources.
 
-1. Select **Create**. Wait for your project to be created. It may take a few minutes. After creating or selecting a project in the new Foundry portal, it should open in a page similar to the following image (you may need to close any *quick start* pages that are displayed):
+1. Wait for your project to be created, and close any welcome dialogs that are displayed. It may take a few minutes. After creating or selecting a project in the new Foundry portal, it should open in a page similar to the following image:
 
     ![Screenshot of the Foundry project home page.](./media/foundry-portal-home.png)
 
@@ -54,17 +53,22 @@ This exercise takes approximately **20** minutes.
 
 Let's start by using a chat interface to submit prompts to a generative AI model to perform a common text analysis task - summarizing text.
 
-1. Now you're ready to explore models. On the **Discover** page, select the **Models** tab to view the Microsoft Foundry model catalog.
+1. Now you're ready to explore models. In the Navigation pane, select the **Catalog** page.
 
-    ![Screenshot of the AI Foundry model catalog.](./media/models_page.png)
+    Microsoft Foundry provides a large catalog of models, services, tools, and other assets that you can use in your AI apps and agents.
 
-1. Search for and select the `gpt-5-mini` model, and view the page for this model, which describes its features and capabilities.
+    ![Screenshot of the AI Foundry model catalog.](./media/discover_page.png)
+
+
+1. On the **Models** tab, search the catalog for the `gpt-5.4-mini` model, and view the page for this model, which describes its features and capabilities.
 
     ![Screenshot of the gpt-5-mini model page with the default settings deployment option highlighted.](./media/gpt-5-mini_page.png)
 
-1. Use the **Deploy** button to deploy the model using the *default settings*. Wait for the deployment to complete. After the deployment is complete, you're taken to a chat playground, where you can test out the model's capabilities.
+    > ![Image of Anton.](./media/anton-icon.png)<br/>**Tip**: If you already have a *gpt* model deployment, you can use it instead of deploying a new one. Model availability in a project is subject to regional quotas. If you don't have enough quota to deploy the model in your project's region, you can use a different chat-enabled *gpt* model that supports chat completion. Alternatively, you can create a new project in a different region.
 
-    > ![Image of Anton.](./media/anton-icon.png)<br/>**Tip**: If you already have a *gpt* model deployment, you can use it instead of deploying a new one. Model deployments are subject to regional quotas. If you don't have enough quota to deploy a *gpt-5-mini* model in your project's region, you can use a different *gpt* chat-capable model - such as *gpt-5-nano*, or *gpt-5.4-mini*. Alternatively, you can create a new project in a different region.
+1. Use the **Deploy** button to deploy the model using the default settings. Deployment may take a minute or so. If deployment with the default settings fails, you can try using custom settings.
+
+    After the deployment is complete, you're taken to a chat playground, where you can test out the model's capabilities.
 
 ### Summarize text
 
@@ -97,6 +101,8 @@ For example, suppose you've found an old article from a computer trade magazine,
 
     ![Screenshot of text summarization results in the chat playground.](./media/text_summary.png)
 
+    > **TIP**: If an error occurs due to instant reference quota still being initialized, in the **Model** list, select **Browse more models** and then search for and deploy any available gpt-5 or later model.
+
     Large language models (LLMs) are built on machine learning techniques that have their origins in natural language processing and text analysis, so they're good at summarizing text, extracting named entities (such as people and place names), and classifying documents based on sentiment, topic, style, and other factors.
 
 ## Use a specialized language analysis tool
@@ -105,23 +111,21 @@ While a language model that's trained for general generative AI workloads can of
 
 The **Azure Language in Foundry Tools** provides purpose-built analyzers that use statistical techniques to return structured, deterministic results—ideal for consistent output in automated pipelines.
 
-1. In the Foundry portal, navigate to the menu at the top of the screen and select **Build**.
+1. In the Foundry portal, view the **Build** page (if prompted, don't save the model configration).
 
-1. On the *Build* page, navigate to the menu on the left-side of the screen (you may need to expand it). In the menu, select the **Services** page.
-
-    > ![Image of Anton.](./media/anton-icon.png)<br/>**Tip**: In some cases, you may see a slightly different interface in which the list of AI services can be found by selecting the **Deployments** page, and viewing its **AI Services** tab.
+1. Expand the navigation menu on the left-side of the screen if necessary, and select the **Services** page.
 
     Microsoft Foundry Tools includes multiple AI Services (formerly known as Microsoft Cognitive Services) that support common speech, translation, language, and content understanding workloads.
 
     ![Screenshot of Foundry AI services page.](./media/ai_services.png)
 
-1. Note the available services; which include Azure Language services for language detection and PII redaction.
+1. Note the available services; which include Language services for language detection and PII redaction.
 
 ### Detect language
 
 In scenarios where text could potentially be in one of multiple languages, the first step in an analysis workflow is often to determine the primary language so the text can be routed to the most appropriate model or agent for the subsequent processing.
 
-1. In the list of AI services, select the **Azure Language - Language detection** analyzer.
+1. In the list of services, select **Language**, and then select **Language detection**.
 1. In the **Input text** list, select one of the provided sample documents. Then use the **Detect** button to detect the language in which the sample is written.
 
     ![Screenshot of a detected language in the Playground](./media/language_detection.png)

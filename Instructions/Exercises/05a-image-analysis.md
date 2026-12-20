@@ -32,9 +32,8 @@ This exercise should take approximately **30** minutes to complete.
 
 Microsoft Foundry uses *projects* to organize models, resources, data, and other assets used to develop an AI solution.
 
-1. In a web browser, open [Microsoft Foundry](https://ai.azure.com){:target="_blank"} at `https://ai.azure.com` to start building; signing in using your Azure credentials.
-1. If it isn't already enabled, in the tool bar the top of the page, enable the **New Foundry** option.
-1. If you do not have any existing projects, you will be prompted to create one. Create a new project with a unique name; expanding the  **Advanced options** area to specify the following settings for your project (or you can select an existing project if you have one!):
+1. In a web browser, open [Microsoft Foundry](https://ai.azure.com){:target="_blank"} at `https://ai.azure.com` and sign in using your Azure credentials. Close any tips or quick start panes that are opened the first time you sign in, and if necessary use the **Foundry** logo at the top left to navigate to the home page.
+1. If you do not have any existing projects, you may be prompted to create one. If so, create a new project with a unique name; expanding the  **Advanced options** area to specify the following settings for your project:
     - **Foundry resource**: *Enter a valid name for your AI Foundry resource.*
     - **Subscription**: *Your Azure subscription*
     - **Resource group**: *Create or select a resource group*
@@ -42,7 +41,7 @@ Microsoft Foundry uses *projects* to organize models, resources, data, and other
 
     > ![Image of Anton.](./media/anton-icon.png)<br/>**Tip**: Depending on your permissions in the Azure subscription, you may need to clear the option to set up recommended resources.
 
-1. Wait for your project to be created. It may take a few minutes. After creating or selecting a project in the new Foundry portal, it should open in a page similar to the following image:
+1. Wait for your project to be created, and close any welcome dialogs that are displayed. It may take a few minutes. After creating or selecting a project in the new Foundry portal, it should open in a page similar to the following image:
 
     ![Screenshot of the Foundry project home page.](./media/foundry-portal-home.png)
 
@@ -53,10 +52,21 @@ Computer vision models enable AI systems to interpret image-based data, such as 
 1. In a new browser tab, download **[images.zip](https://microsoftlearning.github.io/mslearn-ai-fundamentals/data/images.zip){:target="_blank"}** `https://microsoftlearning.github.io/mslearn-ai-fundamentals/data/images.zip` to your local computer.
 1. Extract the downloaded archive in a local folder to see the files it contains. These files are the images you'll use AI to analyze.
 1. Return to the browser tab containing your Microsoft Foundry project.
-1. On the **Discover** page, select the **Models** tab to view the Microsoft Foundry model catalog.
-1. Search for and deploy the `gpt-5-mini` model using the default settings. Deployment may take a minute or so.
+In the Navigation pane, select the **Catalog** page.
 
-    > ![Image of Anton.](./media/anton-icon.png)<br/>**Tip**: If you already have a *gpt* model deployment, you can use it instead of deploying a new one. Model deployments are subject to regional quotas. If you don't have enough quota to deploy a *gpt-5-mini* model in your project's region, you can use a different *gpt* chat-capable model - such as *gpt-5-nano*, or *gpt-5.4-mini*. Alternatively, you can create a new project in a different region..
+    Microsoft Foundry provides a large catalog of models, services, tools, and other assets that you can use in your AI apps and agents.
+
+    ![Screenshot of the AI Foundry model catalog.](./media/discover_page.png)
+
+
+1. On the **Models** tab, search the catalog for the `gpt-5.4-mini` model, and view the page for this model, which describes its features and capabilities.
+
+    ![Screenshot of the gpt-5-mini model page.](./media/gpt-5-mini_page.png)
+
+    
+    > ![Image of Anton.](./media/anton-icon.png)<br/>**Tip**: If you already have a *gpt* model deployment, you can use it instead of deploying a new one. Model availability in a project is subject to regional quotas. If you don't have enough quota to deploy the model in your project's region, you can use a different chat-enabled *gpt* model that supports chat completion. Alternatively, you can create a new project in a different region.
+
+1. Use the **Deploy** button to deploy the model using the default settings. Deployment may take a minute or so. If deployment with the default settings fails, you can try using custom settings.
 
 1. When the model has been deployed, view the model playground page that is opened, in which you can chat with the model.
 
@@ -72,6 +82,8 @@ Computer vision models enable AI systems to interpret image-based data, such as 
     You can select the image you have added to view it.
 
    ![Screenshot of a chat with an image in a prompt.](./media/image_prompt.png)
+
+    > **TIP**: If an error occurs due to instant reference quota still being initialized, in the **Model** list, select **Browse more models** and then search for and deploy any available gpt-5 or later model.
 
 1. Submit prompts that include the other images, such as `What is this?` or `Tell me about this.`
 
@@ -120,7 +132,7 @@ So far you've explored the ability of a generative AI model to process visual in
 
 > ![Image of Anton.](./media/anton-icon.png)<br/>**Tip**: This task requires a subscription that has access to image-generation models.
 
-1. Use the "back" arrow next to the **gpt-5-mini** header (or select the **Models** page in the navigation pane) to view the model deployments in your project.
+1. Use the "back" arrow next to the **gpt-5.4-mini** header (or select the **Models** page in the navigation pane) to view the model deployments in your project (don't save the model configuration if prompted).
 1. Select **Deploy a base model** to open the model catalog.
 1. In the **Collections** drop-down list, select **Direct from Azure**, and in the **Inference tasks** drop-down list, select **Text to image**. Then view the available models for image generation.
 
@@ -128,7 +140,7 @@ So far you've explored the ability of a generative AI model to process visual in
 
     > ![Image of Anton.](./media/anton-icon.png)<br/>**Tip**: The available models in your subscription may vary. Additionally, the ability to deploy models depends on regional availability and quota.
 
-1. Select an available text-to-image model, such as **gpt-image-1-mini** or **FLUX.2-pro**, and deploy it.
+1. Select an available text-to-image model, such as **MAI-Image-2.7**, **gpt-image-2**, **gpt-image-1-mini** or **FLUX.2-pro**, and deploy it.
 
     *If one of these models is unavailable in your subscription or region, deploy another text-to-image model that's available.*
 
@@ -176,54 +188,9 @@ If you want to develop a client app or agent that generates images using your mo
         f.write(image_bytes)
     ```
 
-## Use a generative AI model to create video (*if available*)
-
-![Image of Anton.](./media/anton-icon.png)<br/>**Tip**: This task requires a subscription that has access to video-generation models.
-
-In addition to static images, you may want to include video content on the computing history agent web site.
-
-1. Use the "back" arrow next to the image-generation model header (or select the **Models** page in the navigation pane) to view the model deployments in your project.
-1. Select **Deploy a base model** to open the model catalog.
-1. In the **Collections** drop-down list, select **Direct from Azure**, and in the **Inference tasks** drop-down list, select **Video generation**. Then view the available models for video generation.
-
-   ![Screenshot of video-generation models in the model catalog.](./media/0-video-generation-models.png)
-
-    ![Image of Anton.](./media/anton-icon.png)<br/>**Tip**: The available models in your subscription may vary. Additionally, the ability to deploy models depends on regional availability and quota.
-
-1. Select the **Sora-2** model and deploy it.
-
-    *If the Sora-2 model is available in your subscription, you may need to request access to the latest available model.*
-
-1. When the model has been deployed, it opens in the video playground.
-1. Enter a prompt describing a desired video; for example, `A retro computer game.` Then review the generated video.
-
-   ![Screenshot of the video playground with a generated video.](./media/generated_video.png)
-
-### View code
-
-If you want to develop a client app or agent that generates videos using your model, you can use the REST API.
-
-1. In the **Chat** pane, select **View Code** to view sample code.
-
-    The default sample code uses the *curl* command to call the REST endpoint, and should look similar to this:
-
-    ```bash
-    curl -X POST "https://your-project-resource.openai.azure.com/openai/v1/video/generations/jobs" \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $AZURE_API_KEY" \
-    -d '{
-        "prompt" : "A video of a cat",
-         "height" : "1080",
-         "width" : "1080",
-         "n_seconds" : "5",
-         "n_variants" : "1",
-        "model": "sora"
-        }'
-    ```
-
 ## Summary
 
-in this exercise, you explored the use of vision-enabled models in Microsoft Foundry, including models that can accept vision data as input, models that can generate static images based on text descriptions, and models that can generate video.
+in this exercise, you explored the use of vision-enabled models in Microsoft Foundry, including models that can accept vision data as input and models that can generate images based on text descriptions.
 
 ## Clean up
 

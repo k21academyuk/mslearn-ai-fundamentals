@@ -33,9 +33,8 @@ This exercise takes approximately **25** minutes.
 
 Microsoft Foundry uses projects to organize models, resources, data, and other assets used to develop an AI solution.
 
-1. In a web browser, open [Microsoft Foundry](https://ai.azure.com){:target="_blank"} at `https://ai.azure.com` to start building; signing in using your Azure credentials.
-1. If it isn't already enabled, in the tool bar the top of the page, enable the **New Foundry** option.
-1. If you do not have any existing projects, you will be prompted to create one. Create a new project with a unique name; expanding the  **Advanced options** area to specify the following settings for your project (or you can select an existing project if you have one!):
+1. In a web browser, open [Microsoft Foundry](https://ai.azure.com){:target="_blank"} at `https://ai.azure.com` and sign in using your Azure credentials. Close any tips or quick start panes that are opened the first time you sign in, and if necessary use the **Foundry** logo at the top left to navigate to the home page.
+1. If you do not have any existing projects, you may be prompted to create one. If so, create a new project with a unique name; expanding the  **Advanced options** area to specify the following settings for your project:
     - **Foundry resource**: *Enter a valid name for your AI Foundry resource.*
     - **Subscription**: *Your Azure subscription*
     - **Resource group**: *Create or select a resource group*
@@ -43,7 +42,7 @@ Microsoft Foundry uses projects to organize models, resources, data, and other a
 
     > ![Image of Anton.](./media/anton-icon.png)<br/>**Tip**: Depending on your permissions in the Azure subscription, you may need to clear the option to set up recommended resources.
 
-1. Select **Create**. Wait for your project to be created. After creating or selecting a project in the new Foundry portal, it should open in a page similar to the following image:
+1. Wait for your project to be created, and close any welcome dialogs that are displayed. It may take a few minutes. After creating or selecting a project in the new Foundry portal, it should open in a page similar to the following image:
 
     ![Screenshot of the Foundry project home page.](./media/foundry-portal-home.png)
 
@@ -51,7 +50,7 @@ Microsoft Foundry uses projects to organize models, resources, data, and other a
 
 Now let's create an agent.
 
-1. On the **Home** page, in the **Build an agent** tile, select **Start building** (or on the **Build** page, select the **Agents** tab); and create a new agent named `speech-agent`.
+1. On the **Home** page, in the **Build an agent** tile, select **Create an agent** (or on the **Build** page, select the **Agents** tab); and create a new agent named `speech-agent`. If prompted, set the **Interaction mode** to **Text**.
 
      When ready, your agent opens in the agent playground.
 
@@ -73,6 +72,8 @@ Now let's create an agent.
 
     The agent should respond with an appropriate answer based on its instructions.
 
+    > **TIP**: If an error occurs due to instant reference quota still being initialized, in the **Model** list, select **Browse more models** and then search for and deploy any available gpt-5 or later model.
+
 ## Configure Azure Speech Voice live
 
 Enabling speech mode for a Foundry agent integrates Azure Speech Voice Live - adding speech capabilities to the agent.
@@ -90,17 +91,13 @@ Now you're ready to chat with the agent.
 
 > ![Image of Anton.](./media/anton-icon.png)<br/>**Tip**: Speech input works best in a quiet environment with a microphone or headset.
 
-1. In the Chat pane, use the **Start session** button to start a conversation with the agent. If prompted, allow access to the system microphone.
+1. In the Chat pane, use the **Start** button to start a conversation with the agent. If prompted, allow access to the system microphone.
 
     The agent will start a speech session, and listen for your prompt.
 
-    ![Screenshot of the selected cc button to see the closed captions.](./media/speech-session.png)
-
 1. When the app status is **Listening…**, say something like `"How does speech recognition work?"` and wait for a response.
 
-1. Verify that the app status changes to **Processing…**. The app will process the spoken input.
-
-    The processing speed may be so fast that you do not actually see the status before it changes back to *Speaking*.
+    ![Screenshot of a speech session.](./media/speech-session.png).
 
 1. When the status changes to **Speaking…**, the app uses text-to-speech to vocalize the response from the model. To see the original prompt and the response as text, select the **cc** button on the bottom of the chat screen.
 1. To continue the conversation, just ask another question, such as `"How does speech synthesis work?"`, and review the response.
@@ -110,7 +107,7 @@ Now you're ready to chat with the agent.
 
 To use your agent in a custom application, you need to write code that uses the Azure Speech Voice Live SDK to handle streaming audio input and output.
 
-1. Select **Call agent** at the top of the chat screen to view sample code for an agent client.
+1. Select **Continue in code** at the top of the chat screen to view sample code for an agent client.
 1. Review the code; noting that it handles:
     - Connectivity to your project to access the agent.
     - Audio streaming for input and output.
